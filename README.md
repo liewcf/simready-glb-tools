@@ -1,48 +1,76 @@
-# simready-glb-tools
+# SimReady GLB Tools
 
-Search real 3D props by name, triangle count and file size. Download the models you choose, reuse them offline and generate credits for the exact files in your scene. The CLI and eight MCP tools share one DuckDB catalogue and a verified local cache.
+Search **2,595 NVIDIA SimReady 3D models** by name, file size and triangle count. Download just the GLBs you need for Three.js, reuse them offline and generate credits with a **Python CLI** or a local **MCP server** for your AI coding agent.
 
-![First Light, a brass kettle pouring tea beside pastries and fruit](docs/first-light.png)
+[Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Sample prompts](#sample-prompts) · [CLI reference](#cli-reference)
 
-*First Light* uses ten models from [CodePawl’s GLB conversion](https://huggingface.co/datasets/codepawl/simready-glb) of [NVIDIA SimReady](https://huggingface.co/datasets/nvidia/simready-assets). [Scene credits and changes](docs/credits.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+> Find a kettle, a mug and a croissant for a Three.js breakfast scene. Keep all three GLBs under 1 MB combined. Show me previews and the total size before downloading the models.
 
-## Try it
+[![First Light demo showing a brass kettle pouring tea into a turquoise mug beside a croissant and fruit](docs/first-light.png)](#run-the-threejs-demo)
 
-Run these commands in the repository root. Use Python 3.12. The tested platform is macOS on Apple Silicon. Linux is unverified. This project uses POSIX file locking. The preview opener and Metal rendering path are macOS-specific. No paid API or account is required for the public catalogue.
+The kettle, mug and croissant in *First Light* total **0.85 MB** (848,444 bytes). The [full demo](#run-the-threejs-demo) uses ten models totalling 3.55 MB. The toolkit finds the models and generates credits. The Three.js code adds the lighting, steam and pour. [Scene credits and changes](docs/credits.md) · [CC BY 4.0](ASSET-LICENSE.txt)
+
+## Quick start
+
+You'll need Git, Python 3.12 and an internet connection for the first download. Tested on Apple Silicon macOS. The toolkit uses POSIX file locking. Linux is unverified. No account, API key or Node.js required for the CLI or MCP server.
+
+### 1. Get the catalogue
+
+Run these commands in a terminal. Keep the checkout in a writable directory.
 
 ```sh
+git clone https://github.com/liewcf/simready-glb-tools.git
+cd simready-glb-tools
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ./simready refresh
-./simready search kettle --category kitchenware --max-mb 1 --max-triangles 100000
-./simready info kitchenware_kettle_w01
-./simready preview kitchenware_kettle_w01
-./simready download kitchenware_kettle_w01 --max-mb 1 --json
+```
+
+This builds a local DuckDB search index from public metadata. The models stay online until you choose one. The [tested catalogue](https://huggingface.co/datasets/codepawl/simready-glb/tree/c8164c030c555b1fac02f4c4eebecb28e028d4d4) has **2,595 models across 192 categories**. Counts can change.
+
+Ready to use an agent? [Connect it now](#connect-an-agent). To try the CLI, stay in the repository root.
+
+### 2. Get the kettle from the demo
+
+```sh
+./simready search kettle w01
+./simready download kitchenware_kettle_w01 --max-mb 1
+```
+
+Look for `Downloaded and verified` followed by the path to a 0.539 MB GLB. On macOS, run `./simready preview kitchenware_kettle_w01 --open` to see the thumbnail. You can preview any asset before fetching its model.
+
+### 3. Reuse it offline and get credits
+
+```sh
 ./simready download kitchenware_kettle_w01 --offline --json
 ./simready attribution kitchenware_kettle_w01 --variant glb
 ```
 
-The first refresh downloads metadata only. It indexed 2,595 models in 192 categories at the [tested revision](https://huggingface.co/datasets/codepawl/simready-glb/tree/c8164c030c555b1fac02f4c4eebecb28e028d4d4). The catalogue can change. The first download returns a verified path. Its repeat should return `cached: true` with the same SHA-256.
+The first command verifies the cached file and returns `"cached": true`. The second prints Markdown credits with the source URL, licence and SHA-256. Add a description of any edits you make.
 
-## Use with an AI agent
+## Connect an agent
 
-Point your MCP client at the absolute path to `simready-mcp` in this checkout. For Codex, after installing the dependencies and refreshing the catalogue, choose a unique server name and run this once.
+After [step 1](#1-get-the-catalogue), run these commands from the repository root if you use the Codex CLI. Choose another server name if `simready_glb_tools` is already taken.
 
 ```sh
 codex mcp add simready_glb_tools -- "$PWD/simready-mcp"
+codex mcp get simready_glb_tools
 ```
 
-The server communicates over stdio. Append `--offline` to its command to block new transfers and refreshes. The optional [Codex skill](skills/simready-glb-tools/SKILL.md) gives the agent a selection and attribution workflow. To install it from this checkout without replacing another skill, run the following.
+Check that the command points to this checkout's `simready-mcp` and the transport is `stdio`. Keep the checkout in place. For another client that supports local Model Context Protocol (MCP) servers, use the absolute path to `simready-mcp` as its command.
+
+Start a fresh session and ask **“Use SimReady to tell me how many models are in my local catalogue. Don't download anything.”** The count should match `./simready stats`.
+
+<details>
+<summary>Optional Codex skill and all eight MCP tools</summary>
+
+The [Codex skill](skills/simready-glb-tools/SKILL.md) guides your agent through selection, download budgets and attribution. To install it without replacing an existing skill, run this from the repository root.
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/simready-glb-tools" &&
   cp -R skills/simready-glb-tools "$HOME/.agents/skills/"
 ```
-
-Try this in a fresh session.
-
-> Find a kettle, teacup and croissant for a Three.js breakfast scene under 1 MB combined. Show the shortlisted previews, download the selected GLBs and give me exact credits.
 
 | Task | Tools |
 | --- | --- |
@@ -52,27 +80,65 @@ Try this in a fresh session.
 | Generate credits from receipts | `asset_attribution` |
 | Replace the local metadata index on request | `refresh_catalogue` |
 
-The MCP limit defaults to 50 decimal MB per model and at most 1 MB per preview. Set `SIMREADY_MCP_MAX_MB` to lower the model ceiling. Track combined budgets separately. Local results can include filesystem paths. The optional `--chatgpt` flag filters paths for a separately configured client. No tunnel, hosted app or authentication setup is included.
+Append `--offline` to the server command to block new transfers and refreshes. MCP defaults to 50 decimal MB per model and at most 1 MB per preview. Set `SIMREADY_MCP_MAX_MB` to lower the model ceiling. Your agent must add up the bytes for a combined budget.
+
+Local results can include filesystem paths. The optional `--chatgpt` flag filters paths for a separately configured client. No tunnel, hosted app or authentication setup is included.
+
+</details>
+
+## Sample prompts
+
+Try these with a connected agent. The agent writes the scene code and places props in your project. SimReady supplies existing models from [CodePawl's GLB conversion](https://huggingface.co/datasets/codepawl/simready-glb) of [NVIDIA SimReady](https://huggingface.co/datasets/nvidia/simready-assets).
+
+**Compare two mugs**
+
+> Use SimReady to find two mugs with GLBs under 0.2 MB each. Show me their thumbnails and triangle counts. Wait for me to pick one before downloading a model.
+
+**Build a breakfast scene**
+
+> Use SimReady to check the combined size of kitchenware_kettle_w01, kitchenware_mug_g01 and food_prepared_croissant_b01. If the three default GLBs fit under 1 MB, download them and build a Three.js scene in my project. Put the mug beside the kettle in warm morning light. Let me click each prop to see its name.
+
+**Stock a game workshop**
+
+> Find two SimReady wrenches for a workbench in the background. Compare the lod2 variants under 5,000 triangles each. Show file sizes and previews before I choose.
+
+**Check a mobile budget**
+
+> Search the SimReady food category for an orange in the mobile variant under 0.1 MB. Download the smallest match and compare its measured triangle count with the estimate.
+
+**Work offline and credit the scene**
+
+> Use only my SimReady cache. Verify the three breakfast GLBs offline and generate Markdown credits for those exact files using their SHA-256 hashes. Mention how we arranged the props. If anything is missing, tell me instead of downloading it.
 
 ## Run the Three.js demo
 
-Use Node.js 22.22 or compatible, npm and a WebGL 2 browser. Run after the metadata refresh.
+To see the 15-second *First Light* scene, complete [step 1](#1-get-the-catalogue) and start in the repository root. You'll need Node.js 22.22 or compatible, npm and a WebGL 2 browser.
 
 ```sh
 cd demo
 npm ci
 npm run prepare-assets -- --fetch
 npm run build
-npm run dev
 ```
 
-The [manifest](demo/assets.json) selects ten GLBs, about 3.55 MB at the tested revision. The development server binds to loopback. Open the printed local URL or use the self-contained `output/First-Light.html` from the project root. The player includes playback, seeking, fullscreen and credits.
+Open `output/First-Light.html` in the repository root (one level above `demo/`). The self-contained player works offline and includes playback, seeking, fullscreen where supported and credits. For live editing, run `npm run dev` from `demo/` and open the printed loopback URL.
 
-For browser checks, install Chrome or Playwright Chromium and run `npm run qa` from `demo/` after the build. To render the 15-second, 1080p, 30 fps film, install FFmpeg with libx264 and run `npm run render`. The renderer writes `output/First-Light.mp4` and stills. Use `SIMREADY_SAMPLES=4 npm run render` for a quicker draft. Keep the generated credits alongside the film.
+To use a model in your own project, copy the file at `local_path` from `download --json` into your static model directory. See the [ten selected models](demo/assets.json) and [Three.js loader](demo/src/models.ts). The default GLBs use GLTFLoader with MeshoptDecoder. KTX2 variants also need KTX2Loader and local Basis files. Keep the original cached files intact.
 
-For your own scenes, copy the downloaded `local_path` to a static model directory and load the copy with [GLTFLoader and MeshoptDecoder](demo/src/models.ts). KTX2 variants also require KTX2Loader and local Basis files. Preserve the original cached files.
+<details>
+<summary>Test the player or render an MP4</summary>
 
-## CLI commands
+After the build, run `npm run qa` from `demo/` with Chrome or Playwright Chromium installed. The Metal rendering path is macOS-specific.
+
+For a 1080p, 30 fps film, install FFmpeg with libx264 and run `npm run render` from `demo/`. Use `SIMREADY_SAMPLES=4 npm run render` for a quicker draft. The renderer writes `output/First-Light.mp4` and stills. Keep `output/First-Light-credits.md` with the film.
+
+</details>
+
+**Made something with SimReady?** Share a screenshot with the prompt you used so others can try it. [Star this repo](https://github.com/liewcf/simready-glb-tools) to find it again for your next scene.
+
+## CLI reference
+
+Run these commands from the repository root. If you're still in `demo/`, run `cd ..` first.
 
 | Command | Use |
 | --- | --- |
@@ -88,11 +154,15 @@ For your own scenes, copy the downloaded `local_path` to a static model director
 Use `--json` or `--offline` before or after the command. Use `--help` at either level. Search accepts `--category` (`-c`, exact and case-insensitive), `--variant` (`-v`), `--limit` (default 20), `--min-mb`, `--max-mb`, `--min-triangles` and `--max-triangles`. Sizes use decimal MB. The size and triangle filters apply to the requested variant. A failed download returns a nonzero exit status. Empty search results are valid.
 
 ```sh
+./simready info kitchenware_kettle_w01
 ./simready search coffee mug --max-mb 1
-./simready search --category handTool --variant lod2 --max-triangles 15000 --limit 8
-./simready search orange --category food --min-mb 0.05 --max-mb 0.2
-./simready download food_produce_orange_b01 --variant glb_ktx2 --timeout 30 --max-mb 1
-./simready --offline attribution kitchenware_kettle_w01 kitchenware_mug_g01 -v glb
+./simready search -c handTool -v lod2 \
+  --max-triangles 15000 --limit 8
+./simready search orange -c food \
+  --min-mb 0.05 --max-mb 0.2
+./simready download food_produce_orange_b01 \
+  -v glb_ktx2 --timeout 30 --max-mb 1
+./simready list --offline -v glb
 ```
 
 Use concrete words from model names. For “brass teapot” try `kettle` and compare previews. Category names such as `handTool` and `kitchenware` come from the metadata. The [CodePawl 3D viewer](https://huggingface.co/spaces/codepawl/simready-glb-viewer) is optional and online. The local preview command needs only a thumbnail.
@@ -107,10 +177,11 @@ Use concrete words from model names. For “brass teapot” try `kettle` and com
 | `mobile` | Meshopt and KTX2 up to 512 px, roughly 25% geometry | Mobile scenes |
 | `engine` | Plain geometry and JPEG | Importers without Meshopt support |
 
-The mobile catalogue count is estimated and marked `~` or `estimated: true`. Use the measured count from `download --json` or `list` to check a strict budget. Engine uses the base triangle count. Actual bytes and upstream content IDs come from the repository file listing. The variants are separate files. Loading one never requests the others.
+The mobile triangle count is estimated and marked `~` or `estimated: true`. Use the measured count from `download --json` or `list` to check a strict budget. Engine uses the base triangle count. Actual bytes and upstream content IDs come from the repository file listing. The variants are separate files. Loading one never requests the others.
 
 ## Storage and troubleshooting
 
+- **Missing .venv** — Run the two Python setup commands in [step 1](#1-get-the-catalogue) from the repository root. The launchers use this environment directly.
 - `data/catalog.duckdb` holds the index. Run `./simready refresh` if it is missing. A failed refresh leaves the previous index in place.
 - `cache/objects` holds files by content identity. `cache/records` stores receipts with source URLs, revision, licence and SHA-256. Use `--cache-dir` or `SIMREADY_CACHE_DIR` for an existing directory with working file locks and atomic rename. Network mounts must already be mounted.
 - Set `SIMREADY_OFFLINE=1` for offline use. A missing or damaged asset returns an error. Retry without offline mode to fetch or repair it.
