@@ -1,0 +1,4 @@
+duckdb==2.0.1
+mcp==2.4.1
+anyio==4.16.0
+pydantic==2.14.4

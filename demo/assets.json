@@ -1,0 +1,12 @@
+{
+  "kettle": ["kitchenware_kettle_w01", "glb"],
+  "cup": ["kitchenware_mug_g01", "glb"],
+  "spoon": ["kitchenware_spoon_h01", "glb"],
+  "board": ["kitchenware_cuttingBoard_j01", "glb"],
+  "crescent": ["food_prepared_croissant_b01", "glb"],
+  "pastry": ["food_prepared_croissant_c01", "glb"],
+  "berry": ["food_produce_strawberry_a01", "glb"],
+  "half": ["food_produce_orange_b01", "glb_ktx2"],
+  "orange": ["food_produce_orange_d01", "glb"],
+  "grapes": ["food_produce_grape_a01", "glb"]
+}

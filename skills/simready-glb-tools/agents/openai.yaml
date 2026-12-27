@@ -1,0 +1,4 @@
+interface:
+  display_name: "SimReady GLB Tools"
+  short_description: "Search, cache and credit GLB models for Three.js"
+  default_prompt: "Use $simready-glb-tools to choose models for this scene, verify the size budget and supply credits."

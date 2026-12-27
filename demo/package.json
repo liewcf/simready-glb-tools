@@ -1,0 +1,22 @@
+{
+  "name": "first-light",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-assets": "../.venv/bin/python scripts/prepare.py",
+    "dev": "npm run prepare-assets && vite --host 127.0.0.1 --strictPort",
+    "build": "npm run prepare-assets && tsc --noEmit && vite build && node scripts/standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1 --strictPort",
+    "render": "node scripts/render.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "playwright-core": "1.59.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

@@ -1,0 +1,60 @@
+:root { color-scheme: dark; color: #f6eee3; background: #121311; font: 15px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --gold: #ebb06e }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center }
+main { width: min(calc(100vw - 8vw), calc((100svh - 154px) * 16 / 9), 1920px); margin: auto; display: grid; align-content: center }
+header, footer { display: flex; align-items: center }
+header { height: 74px; gap: 14px }
+.sun { color: var(--gold); margin-top: -3px }
+h1, h2 { margin: 0; font: 400 italic 34px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -1.35px }
+button { color: inherit; background: transparent; border: 0; padding: 0; width: 40px; height: 42px; display: grid; place-items: center; cursor: pointer; font: inherit; transition: color .2s }
+button[hidden] { display: none }
+button:hover, button[aria-pressed=true], a { color: var(--gold) }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+#credits { margin-left: auto; font-size: 14px; display: flex; width: auto; gap: 6px }
+#credits svg { width: 16px }
+.frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #191916; overflow: hidden }
+canvas { display: block; width: 100%; height: 100%; cursor: pointer }
+#status { position: absolute; inset: 0; align-content: center; text-align: center; background: #1d1c18; color: #e0c39c }
+footer { height: 78px; gap: 10px; font: 13px ui-monospace, "SFMono-Regular", Menlo, monospace; font-variant-numeric: tabular-nums }
+#play { background: var(--gold); width: 42px; height: 42px; border-radius: 50%; color: #20150d }
+#play:hover { background: #ffd6a8 }
+#play svg { fill: currentColor; stroke-width: 1; width: 19px }
+#play.playing .start, #play:not(.playing) .stop { display: none }
+#fullscreen { width: 29px; justify-items: end }
+.duration { color: #c2bcb3 }
+input { flex: 1; appearance: none; min-width: 38px; background: transparent; cursor: pointer; height: 32px; margin: 0 9px; --progress: 0% }
+input::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(to right,var(--gold) var(--progress),#50504a var(--progress)) }
+input::-moz-range-track { height: 3px; background: linear-gradient(to right,var(--gold) var(--progress),#50504a var(--progress)) }
+input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); margin-top: -4.5px }
+input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 0 }
+dialog { color: #f6eee3; background: #1c1d1a; border: 1px solid #444238; width: min(520px,94vw); padding: 32px; max-height: 90svh; line-height: 1.55 }
+dialog::backdrop { background: #050602b8; backdrop-filter: blur(9px) }
+#close { float: right }
+a { text-underline-offset: 3px }
+ul { padding: 16px 0; border-block: 1px solid #42453c; list-style: none; font: 12px/1.96 ui-monospace,monospace; overflow-wrap: anywhere }
+ul a { color: #d6cdbf; text-decoration: none }
+ul a:hover { text-decoration: underline }
+:fullscreen main { width: min(100vw, calc((100svh - 68px) * 16 / 9)); background: black }
+:fullscreen header { display: none }
+:fullscreen footer { height: 68px; padding-inline: 12px }
+html.capture main { width: 100vw; max-width: none }
+.capture header, .capture footer, .capture #status { display: none }
+@media(max-width: 640px) {
+  main { width: 100vw }
+  header, footer { padding: 0 14px; height: 66px }
+  header { gap: 9px }
+  h1 { font-size: 28px }
+  .sun { width: 29px }
+  footer { font-size: 11px; gap: 5px }
+  #play { width: 35px; height: 35px }
+  #loop, #restart { width: 28px }
+  #fullscreen { width: 24px }
+  button svg { width: 19px }
+  input { margin: 0 5px }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  main { width: min(100vw,calc((100svh - 53px) * 16 / 9)) }
+  header { display: none }
+  footer { height: 53px }
+}
