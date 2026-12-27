@@ -18,6 +18,8 @@ async function check(url, label, w, h, benchmark) {
   assert.equal(await page.locator('#models li').count(),10)
   assert.equal(await page.locator('canvas').isVisible(),true)
   assert.equal(await page.locator('#status').isVisible(),false)
+  assert.equal(await page.locator('.project').getAttribute('href'),'https://github.com/liewcf/simready-glb-tools#quick-start')
+  assert(await page.locator('.project').isVisible())
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   const time = page.locator('#time')
   const play = page.locator('#play')
@@ -101,9 +103,11 @@ async function check(url, label, w, h, benchmark) {
 try {
   await check(player,'Desktop',1440,900,true)
   await check(player,'Mobile',390,844,false)
-  server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
-  const url='http://127.0.0.1:'+server.httpServer.address().port+'/'
+  const base='/simready-glb-tools/'
+  server=await preview({base,preview:{host:'127.0.0.1',port:0,strictPort:true}})
+  const url='http://127.0.0.1:'+server.httpServer.address().port+base
   await check(url,'Vite',1280,800,false)
+  await check(url,'Vite',320,568,false)
   writeFileSync('../output/preview-measurements.json',JSON.stringify(results,null,2)+'\n')
   console.log('All player checks passed')
 } finally {

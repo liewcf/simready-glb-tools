@@ -11,12 +11,14 @@ button[hidden] { display: none }
 button:hover, button[aria-pressed=true], a { color: var(--gold) }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
 button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
-#credits { margin-left: auto; font-size: 14px; display: flex; width: auto; gap: 6px }
+.project { margin-left: auto; font-size: 14px; text-decoration: none; padding: 12px 0 }
+.project:hover { text-decoration: underline }
+#credits { font-size: 14px; display: flex; width: auto; gap: 6px }
 #credits svg { width: 16px }
 .frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #191916; overflow: hidden }
 canvas { display: block; width: 100%; height: 100%; cursor: pointer }
 #status { position: absolute; inset: 0; align-content: center; text-align: center; background: #1d1c18; color: #e0c39c }
-footer { height: 78px; gap: 10px; font: 13px ui-monospace, "SFMono-Regular", Menlo, monospace; font-variant-numeric: tabular-nums }
+footer { min-width: 0; height: 78px; gap: 10px; font: 13px ui-monospace, "SFMono-Regular", Menlo, monospace; font-variant-numeric: tabular-nums }
 #play { background: var(--gold); width: 42px; height: 42px; border-radius: 50%; color: #20150d }
 #play:hover { background: #ffd6a8 }
 #play svg { fill: currentColor; stroke-width: 1; width: 19px }
@@ -41,6 +43,7 @@ ul a:hover { text-decoration: underline }
 html.capture main { width: 100vw; max-width: none }
 .capture header, .capture footer, .capture #status { display: none }
 @media(max-width: 640px) {
+  .project span { display: none }
   main { width: 100vw }
   header, footer { padding: 0 14px; height: 66px }
   header { gap: 9px }
@@ -53,8 +56,13 @@ html.capture main { width: 100vw; max-width: none }
   button svg { width: 19px }
   input { margin: 0 5px }
 }
+@media (max-width: 360px) {
+  h1 { font-size: 24px }
+}
 @media (max-height: 420px) and (orientation: landscape) {
-  main { width: min(100vw,calc((100svh - 53px) * 16 / 9)) }
-  header { display: none }
+  main { width: min(100vw,calc((100svh - 97px) * 16 / 9)) }
+  header { height: 44px; padding: 0 }
+  h1 { font-size: 24px }
+  .project span { display: none }
   footer { height: 53px }
 }

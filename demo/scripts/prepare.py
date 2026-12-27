@@ -33,7 +33,7 @@ def prepare(fetch):
     credits = cache.attribution(records,
         "First Light stages, lights and animates these models. The mug is reglazed, material response "
         "is adjusted, and the fruit is instanced. The scene adds tea, steam, cloth and a timber table.")
-    notices = (DEMO / "THIRD-PARTY-NOTICES.txt").read_text()
+    notices = (DEMO.parent / "LICENSE").read_text() + "\n" + (DEMO / "THIRD-PARTY-NOTICES.txt").read_text()
     (public / "credits.md").write_text(credits + "\n\n## Player software notices\n\n" + notices)
     print(f"Verified {len(records)} models, {sum(r['bytes'] for r in records):,} bytes")
 

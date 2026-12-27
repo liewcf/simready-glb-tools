@@ -1,18 +1,21 @@
 # SimReady GLB Tools
 
-Search **2,595 NVIDIA SimReady 3D models** by name, file size and triangle count. Download just the GLBs you need for Three.js, reuse them offline and generate credits with a **Python CLI** or a local **MCP server** for your AI coding agent.
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-356b93)](#quick-start)
+[![MCP local stdio](https://img.shields.io/badge/MCP-local_stdio-096c60)](#connect-an-agent)
+[![Code MIT](https://img.shields.io/badge/Code-MIT-555555)](LICENSE)
+[![Models CC BY 4.0](https://img.shields.io/badge/Models-CC_BY_4.0-925711)](docs/credits.md)
 
-[How it works](#how-it-works) · [Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Sample prompts](#sample-prompts) · [CLI reference](#cli-reference) · [FAQ](#faq)
+Find 3D props for Three.js with a **Python CLI** or a local **MCP server** for your coding agent. Search **2,595 NVIDIA SimReady models** by name, file size and triangle count. Download only the GLBs you need, verify them offline and generate credits for the files you use.
+
+**[▶ Play First Light in your browser](https://liewcf.github.io/simready-glb-tools/)** · [Get your first GLB](#quick-start) · [Connect an agent](#connect-an-agent)
 
 > Find a kettle, a mug and a croissant for a Three.js breakfast scene. Keep all three GLBs under 1 MB combined. Show me previews and the total size before downloading the models.
 
-[![First Light demo showing a brass kettle pouring tea into a turquoise mug beside a croissant and fruit](docs/first-light.png)](#run-the-threejs-demo)
+[![Play First Light — a brass kettle pours tea into a turquoise mug beside a croissant and fruit](docs/first-light.png)](https://liewcf.github.io/simready-glb-tools/)
 
-The kettle, mug and croissant in *First Light* total **0.85 MB** (848,444 bytes). The [full demo](#run-the-threejs-demo) uses ten models totalling 3.55 MB. The toolkit finds the models and generates credits. The Three.js code adds the lighting, steam and pour. [Scene credits and changes](docs/credits.md) · [CC BY 4.0](ASSET-LICENSE.txt)
+The kettle, mug and croissant total **0.85 MB** (848,444 bytes). The full scene uses ten GLBs totalling 3.55 MB. Three.js adds the lighting, steam and pour. [Scene credits and changes](docs/credits.md) · [CC BY 4.0](ASSET-LICENSE.txt)
 
-## How it works
-
-[![The CLI and MCP server share a local catalogue and cache. Search and preview models, reuse or download a verified GLB, then generate credits from its receipt.](docs/how-it-works.svg)](docs/how-it-works.svg)
+[How it works](#how-it-works) · [Sample prompts](#sample-prompts) · [Run the demo offline](#run-the-threejs-demo) · [CLI reference](#cli-reference) · [FAQ](#faq)
 
 ## Quick start
 
@@ -38,10 +41,11 @@ Ready to use an agent? [Connect it now](#connect-an-agent). To try the CLI, stay
 
 ```sh
 ./simready search kettle w01
+./simready preview kitchenware_kettle_w01
 ./simready download kitchenware_kettle_w01 --max-mb 1
 ```
 
-Look for `Downloaded and verified` followed by the path to a 0.539 MB GLB. On macOS, run `./simready preview kitchenware_kettle_w01 --open` to see the thumbnail. You can preview any asset before fetching its model.
+The search should find `kitchenware_kettle_w01` (0.539 MB, 83,211 triangles). Preview prints the path to a small WebP thumbnail. On macOS, add `--open` to the preview command to see it. The download prints `Downloaded and verified` and the local GLB path.
 
 ### 3. Reuse it offline and get credits
 
@@ -51,6 +55,10 @@ Look for `Downloaded and verified` followed by the path to a 0.539 MB GLB. On ma
 ```
 
 The first command verifies the cached file and returns `"cached": true`. The second prints Markdown credits with the source URL, licence and SHA-256. Add a description of any edits you make.
+
+## How it works
+
+[![The CLI and MCP server share a local catalogue and cache. Search and preview models, reuse or download a verified GLB, then generate credits from its receipt.](docs/how-it-works.svg)](docs/how-it-works.svg)
 
 ## Connect an agent
 
@@ -116,7 +124,9 @@ Try these with a connected agent. The agent writes the scene code and places pro
 
 ## Run the Three.js demo
 
-To see the 15-second *First Light* scene, complete [step 1](#1-get-the-catalogue) and start in the repository root. You'll need Node.js 22.22 or compatible, npm and a WebGL 2 browser.
+[Play the 15-second scene online](https://liewcf.github.io/simready-glb-tools/) or download `First-Light.html` from [Releases](https://github.com/liewcf/simready-glb-tools/releases) and open it offline. Both need a WebGL 2 browser. Choose **Credits** to see all ten source files and save their attribution.
+
+To **build it yourself**, complete [step 1](#1-get-the-catalogue) and start in the repository root. You'll also need Node.js 22.22 or compatible and npm.
 
 ```sh
 cd demo
