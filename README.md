@@ -2,7 +2,7 @@
 
 Search **2,595 NVIDIA SimReady 3D models** by name, file size and triangle count. Download just the GLBs you need for Three.js, reuse them offline and generate credits with a **Python CLI** or a local **MCP server** for your AI coding agent.
 
-[How it works](#how-it-works) · [Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Sample prompts](#sample-prompts) · [CLI reference](#cli-reference)
+[How it works](#how-it-works) · [Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Sample prompts](#sample-prompts) · [CLI reference](#cli-reference) · [FAQ](#faq)
 
 > Find a kettle, a mug and a croissant for a Three.js breakfast scene. Keep all three GLBs under 1 MB combined. Show me previews and the total size before downloading the models.
 
@@ -190,6 +190,24 @@ The mobile triangle count is estimated and marked `~` or `estimated: true`. Use 
 - `cache/objects` holds files by content identity. `cache/records` stores receipts with source URLs, revision, licence and SHA-256. Use `--cache-dir` or `SIMREADY_CACHE_DIR` for an existing directory with working file locks and atomic rename. Network mounts must already be mounted.
 - Set `SIMREADY_OFFLINE=1` for offline use. A missing or damaged asset returns an error. Retry without offline mode to fetch or repair it.
 - Run `.venv/bin/python -m unittest discover -s tests` from the root. The tests use synthetic fixtures and include an offline stdio client.
+
+## FAQ
+
+**Where do the 3D models come from?**
+
+[NVIDIA SimReady](https://huggingface.co/datasets/nvidia/simready-assets) provides the original models. [CodePawl](https://huggingface.co/datasets/codepawl/simready-glb) converted them to GLB. The toolkit downloads your selections from Hugging Face.
+
+**Can I use them for free in commercial projects?**
+
+Yes. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lets you use, modify and share the models in paid projects without paying royalties.
+
+**How do I give credit?**
+
+When sharing your work, credit NVIDIA and CodePawl, link to the source files and licence, and describe any changes. Run `./simready attribution` to generate credits for cached models. Include only the models you used and add your edits, as in the [demo credits](docs/credits.md).
+
+**Does Hugging Face limit downloads?**
+
+Yes. [Hugging Face rate limits](https://huggingface.co/docs/hub/main/rate-limits) apply to API requests and file downloads in five-minute windows. If you get `429 Too Many Requests`, wait a few minutes before retrying. Local searches and verified cache hits use no requests.
 
 ## Licensing
 
