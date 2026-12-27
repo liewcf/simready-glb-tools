@@ -2,13 +2,17 @@
 
 Search **2,595 NVIDIA SimReady 3D models** by name, file size and triangle count. Download just the GLBs you need for Three.js, reuse them offline and generate credits with a **Python CLI** or a local **MCP server** for your AI coding agent.
 
-[Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Sample prompts](#sample-prompts) · [CLI reference](#cli-reference)
+[How it works](#how-it-works) · [Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Sample prompts](#sample-prompts) · [CLI reference](#cli-reference)
 
 > Find a kettle, a mug and a croissant for a Three.js breakfast scene. Keep all three GLBs under 1 MB combined. Show me previews and the total size before downloading the models.
 
 [![First Light demo showing a brass kettle pouring tea into a turquoise mug beside a croissant and fruit](docs/first-light.png)](#run-the-threejs-demo)
 
 The kettle, mug and croissant in *First Light* total **0.85 MB** (848,444 bytes). The [full demo](#run-the-threejs-demo) uses ten models totalling 3.55 MB. The toolkit finds the models and generates credits. The Three.js code adds the lighting, steam and pour. [Scene credits and changes](docs/credits.md) · [CC BY 4.0](ASSET-LICENSE.txt)
+
+## How it works
+
+[![The CLI and MCP server share a local catalogue and cache. Search and preview models, reuse or download a verified GLB, then generate credits from its receipt.](docs/how-it-works.svg)](docs/how-it-works.svg)
 
 ## Quick start
 
